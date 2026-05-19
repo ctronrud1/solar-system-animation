@@ -1,17 +1,83 @@
 body {
     margin: 0;
+    min-height: 100vh;
     height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     background-color: black;
     overflow: hidden;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    color: white;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 0.55rem 0.8rem;
+}
+
+button:hover,
+button:focus-visible {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.scene {
+    width: min(1100px, calc(100vw - 32px));
+    min-height: min(720px, calc(100vh - 32px));
+    display: grid;
+    grid-template-columns: minmax(460px, 1fr) 300px;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    gap: 1.25rem;
+    position: relative;
+    z-index: 1;
+}
+
+.control-panel {
+    grid-column: 1 / -1;
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    background: rgba(10, 12, 20, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.control-panel label,
+.control-panel output {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.9rem;
+}
+
+#speed-control {
+    accent-color: #ffc857;
 }
 .container {
+    --speed: 1;
     font-size: 6px;
     width: 40em;
     height: 40em;
     position: relative;
+    justify-self: center;
 }
 img{
     height: 130%;
@@ -28,7 +94,9 @@ img{
     height: 10em;
     border-radius: 50%;
     box-shadow: 0 0 3em rgb(255, 128, 0);
-    animation: orbit 50s linear infinite;
+    animation: orbit calc(50s / var(--speed)) linear infinite;
+    cursor: pointer;
+    transition: filter 200ms ease, transform 200ms ease;
 }
 .mercury,
 .venus,
@@ -45,13 +113,16 @@ img{
     border-color: white transparent transparent transparent;
     border-width: 0.1em 0.1em 0 0;
     border-radius: 50%;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 200ms ease, filter 200ms ease;
 }
 .mercury {
     top: 12.5em;
     left: 12.5em;
     width: 15em;
     height: 15em;
-    animation: orbit 68.7s linear infinite;
+    animation: orbit calc(68.7s / var(--speed)) linear infinite;
 }
 
 .venus {
@@ -59,7 +130,7 @@ img{
     left: 10em;
     width: 20em;
     height: 20em;
-    animation: orbit 48.7s linear infinite;
+    animation: orbit calc(48.7s / var(--speed)) linear infinite;
 }
 
 .earth {
@@ -67,56 +138,56 @@ img{
     left: 6em;
     width: 28em;
     height: 28em; 
-    animation: orbit 36.5s linear infinite;   
+    animation: orbit calc(36.5s / var(--speed)) linear infinite;   
 }
 .moon {
     top: 2em;
     right: -1em;
     width: 7em;
     height: 7em; 
-    animation: orbit 2.7s linear infinite;
+    animation: orbit calc(2.7s / var(--speed)) linear infinite;
 }
 .mars {
     top: 2em;
     left: 2.5em;
     width: 36em;
     height: 36em; 
-    animation: orbit 26.5s linear infinite;
+    animation: orbit calc(26.5s / var(--speed)) linear infinite;
 }
 .jupiter {
     top: -2em;
     left: -2em;
     width: 45em;
     height: 45em; 
-    animation: orbit 21s linear infinite;
+    animation: orbit calc(21s / var(--speed)) linear infinite;
 }
 .saturn {
     top: -7em;
     left: -7em;
     width: 55em;
     height: 55em; 
-    animation: orbit 17s linear infinite;
+    animation: orbit calc(17s / var(--speed)) linear infinite;
 }
 .uranus {
     top: -12em;
     left: -12em;
     width: 65em;
     height: 65em; 
-    animation: orbit 19s linear infinite;
+    animation: orbit calc(19s / var(--speed)) linear infinite;
 }
 .neptune {
     top: -17em;
     left: -17em;
     width: 75em;
     height: 75em; 
-    animation: orbit 15s linear infinite;
+    animation: orbit calc(15s / var(--speed)) linear infinite;
 }
 .pluto {
     top: -22em;
     left: -22em;
     width: 85em;
     height: 85em; 
-    animation: orbit 18s linear infinite;
+    animation: orbit calc(18s / var(--speed)) linear infinite;
 }
 
 .mercury::before,
@@ -132,7 +203,7 @@ img{
     content: '';
     position: absolute;
     border-radius: 50%;
-    animation: orbit 30s linear infinite;
+    animation: orbit calc(30s / var(--speed)) linear infinite;
 }
 .mercury::before {
     top: 1.5em;
@@ -216,15 +287,125 @@ img{
     background-size: cover;
 }
 
+.sun:hover,
+.sun:focus-visible,
+.sun.selected,
+.orbit:hover,
+.orbit:focus-visible,
+.orbit.selected {
+    border-color: #ffc857 transparent transparent transparent;
+    filter: drop-shadow(0 0 0.8rem rgba(255, 200, 87, 0.8));
+}
+
 .star {
     position: absolute;
     background-color: white;
     border-radius: 50%;
-    z-index: -1;
+    opacity: var(--opacity);
+    animation: twinkle var(--twinkle-duration) ease-in-out infinite alternate;
+}
+
+.info-panel {
+    align-self: center;
+    padding: 1rem;
+    background: rgba(10, 12, 20, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.eyebrow {
+    margin: 0 0 0.35rem;
+    color: #ffc857;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.info-panel h1 {
+    margin: 0 0 0.7rem;
+    font-size: 1.65rem;
+}
+
+.info-panel p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.45;
+}
+
+.info-panel dl {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+}
+
+.info-panel div {
+    display: grid;
+    gap: 0.2rem;
+}
+
+.info-panel dt {
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+}
+
+.info-panel dd {
+    margin: 0;
+    color: white;
+}
+
+.paused .sun,
+.paused .orbit,
+.paused .orbit::before {
+    animation-play-state: paused;
 }
 
 @keyframes orbit {
     to {
         transform: rotate(360deg);
+    }
+}
+
+@keyframes twinkle {
+    to {
+        opacity: calc(var(--opacity) * 0.35);
+        transform: scale(1.8);
+    }
+}
+
+@media (max-width: 860px) {
+    body {
+        overflow: auto;
+        min-height: 100vh;
+        height: auto;
+        padding: 1rem 0;
+    }
+
+    .scene {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        font-size: min(5px, 1.15vw);
+    }
+
+    .control-panel {
+        flex-wrap: wrap;
+    }
+
+    .info-panel {
+        width: min(420px, calc(100vw - 32px));
+        justify-self: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sun,
+    .orbit,
+    .orbit::before,
+    .star {
+        animation-play-state: paused;
     }
 }

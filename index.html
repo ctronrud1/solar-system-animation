@@ -1,28 +1,57 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Solar System</title>
-<link rel=stylesheet href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar System</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <div class="sun">
-      <img src="./Images/sun.png" alt="sun">
+  <div id="stars" aria-hidden="true"></div>
+
+  <main class="scene" aria-label="Animated solar system">
+    <section class="control-panel" aria-label="Animation controls">
+      <button id="toggle-motion" type="button">Pause</button>
+      <label for="speed-control">Speed</label>
+      <input id="speed-control" type="range" min="0.25" max="3" value="1" step="0.25">
+      <output id="speed-value" for="speed-control">1x</output>
+      <button id="reset-view" type="button">Reset</button>
+    </section>
+
+    <div class="container">
+      <div class="sun" data-planet="Sun" role="button" tabindex="0" aria-label="Show Sun details">
+        <img src="./Images/sun.png" alt="Sun">
+      </div>
+      <div class="orbit mercury" data-planet="Mercury" role="button" tabindex="0" aria-label="Show Mercury details"></div>
+      <div class="orbit venus" data-planet="Venus" role="button" tabindex="0" aria-label="Show Venus details"></div>
+      <div class="orbit earth" data-planet="Earth" role="button" tabindex="0" aria-label="Show Earth details">
+        <div class="orbit moon" data-planet="Moon" role="button" tabindex="0" aria-label="Show Moon details"></div>
+      </div>
+      <div class="orbit mars" data-planet="Mars" role="button" tabindex="0" aria-label="Show Mars details"></div>
+      <div class="orbit jupiter" data-planet="Jupiter" role="button" tabindex="0" aria-label="Show Jupiter details"></div>
+      <div class="orbit saturn" data-planet="Saturn" role="button" tabindex="0" aria-label="Show Saturn details"></div>
+      <div class="orbit uranus" data-planet="Uranus" role="button" tabindex="0" aria-label="Show Uranus details"></div>
+      <div class="orbit neptune" data-planet="Neptune" role="button" tabindex="0" aria-label="Show Neptune details"></div>
+      <div class="orbit pluto" data-planet="Pluto" role="button" tabindex="0" aria-label="Show Pluto details"></div>
     </div>
-    <div class="mercury"></div>
-    <div class="venus"></div>
-    <div class="earth">
-      <div class="moon"></div>
-    </div>
-    <div class="mars"></div>
-    <div class="jupiter"></div>
-    <div class="saturn"></div>
-    <div class="uranus"></div>
-    <div class="neptune"></div>
-    <div class="pluto">
-    </div>
-  </div>
+
+    <aside class="info-panel" aria-live="polite">
+      <p class="eyebrow">Selected body</p>
+      <h1 id="planet-name">Solar System</h1>
+      <p id="planet-description">A CSS and JavaScript animation with adjustable orbital speed, keyboard-selectable planets, and a generated star field.</p>
+      <dl>
+        <div>
+          <dt>Orbit</dt>
+          <dd id="planet-orbit">Multiple paths</dd>
+        </div>
+        <div>
+          <dt>Highlight</dt>
+          <dd id="planet-highlight">Interactive model</dd>
+        </div>
+      </dl>
+    </aside>
+  </main>
+
   <script src="script.js"></script>
 </body>
-
 </html>
